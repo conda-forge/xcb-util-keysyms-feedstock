@@ -20,7 +20,7 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
     - make
-    - pkg-config
+    - pkgconf
   host:
     - libxcb
     - xorg-xproto

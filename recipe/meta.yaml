@@ -1,8 +1,7 @@
-{% set name = "xcb-util-keysyms" %}
 {% set version = "0.4.1" %}
 
 package:
-  name: {{ name|lower }}
+  name: xcb-util-keysyms
   version: {{ version }}
 
 source:
@@ -10,7 +9,7 @@ source:
   sha256: 7c260a5294412aed429df1da2f8afd3bd07b7cba3fec772fba15a613a6d5c638
 
 build:
-  number: 0
+  number: 1
   skip: true  # [not linux]
   run_exports:
     - {{ pin_subpackage('xcb-util-keysyms', max_pin='x.x') }}
@@ -20,7 +19,8 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
     - make
-    - pkg-config
+    - pkgconf
+    - gnuconfig
   host:
     - libxcb
     - xorg-xproto
@@ -40,3 +40,4 @@ extra:
   recipe-maintainers:
     - scopatz
     - hmaarrfk
+    - h-vetinari
